@@ -14,5 +14,7 @@ terraform {
 }
 
 provider "docker" {
-  host = "unix:///var/run/docker.sock"
+  # Leave `host` unset so Terraform uses the `DOCKER_HOST` environment
+  # or the current Docker context/socket. This allows using Docker
+  # Desktop's user socket (e.g. /home/cole/.docker/desktop/docker.sock).
 }
